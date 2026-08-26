@@ -94,13 +94,33 @@ store, and name its path in `email.resend_api_key_param`. Gmail is supported but
 costs a Google Cloud project, an OAuth client, and a consent flow before a single
 message sends.
 
-Two things to get right, because they fail in ways that look like something else:
+**Do not take your own word for it.** The pipeline ships a verifier, and it is a
+two-step handshake on purpose:
 
-- **Verify the sending domain in Resend** before testing. An unverified domain and
-  a bad key both return an opaque 4xx and need entirely different fixes. The
-  pipeline unpacks the error body so you can tell them apart — read it.
-- **Send a test message before wiring platforms.** An approval flow whose mail
-  does not land is worse than no approval flow, because the failure is invisible.
+```
+python3 verify-email.py send
+python3 verify-email.py confirm <code>
+```
+
+`send` checks the configuration, then mails a short code. `confirm` takes that
+code back from a human who read it in their inbox.
+
+**A 200 from the provider is not proof of delivery.** It means the API accepted
+the message. An unverified sending domain, a spam filing, or a typo'd recipient
+all return 200 and then never arrive. Only a human reading the code back proves an
+email reached a person.
+
+**Do not connect any platform until `confirm` passes.** Not as process hygiene —
+because a pipeline whose review email silently fails does not look broken. It
+looks like a pipeline with no jobs waiting, and it will look that way for weeks.
+
+Failures to expect, all of which read like something they are not:
+
+- **`403` with `error code: 1010`** — a proxy in front of the API blocked the
+  request. It reads exactly like a bad key and is not one.
+- **An unverified sending domain** — verify it in Resend before testing.
+- **The message lands in spam** — still a broken review email. `confirm` failing
+  because nobody could find the mail is the correct outcome, not a false alarm.
 
 **Step 4 — Connect the platforms.** *Coming soon.* Facebook Page, Google Business
 Profile, and the website publishing target.

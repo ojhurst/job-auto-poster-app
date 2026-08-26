@@ -2,6 +2,14 @@
 
 Build numbers are a single incrementing integer, reported at startup.
 
+## Build 6
+
+- Setup now proves email works instead of assuming it. `verify-email.py send`
+  mails a code; `verify-email.py confirm <code>` takes it back from a human who
+  read it in their inbox. A 200 from the provider is not delivery.
+- No platform gets connected until that passes. A pipeline whose review email
+  silently fails does not look broken -- it looks like a pipeline with no jobs.
+
 ## Build 3
 
 - Documented what a customer actually needs: a small always-on server, a Resend
