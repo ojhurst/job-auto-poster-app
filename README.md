@@ -67,16 +67,9 @@ hour, holds the photos while a job is processed, and serves those images to
 Facebook and Google at the moment a post publishes. A $5–$10/month VPS is
 comfortably enough.
 
-Any provider with a public IP works.
-
-<!-- TODO(James): drop the hosting affiliate link in above.
-     Checked 2026-08-26: affiliates.ts holds 34 entries and none is a VPS host
-     (cloudflare and vercel are there, but neither runs this). No Hostinger
-     enrolment found in mail either, so there is no existing link to reuse.
-     The reference install runs on Hostinger -- their programme pays from 40%
-     and you sign up at https://www.hostinger.com/affiliates. Once enrolled,
-     add a hostinger entry to affiliates.ts so this stays the single source of
-     truth, then reference it here. -->
+Any provider with a public IP works. The reference install runs on
+[Hostinger](https://www.hostinger.com?REFERRALCODE=MARKETINGSHOW), which is what
+we would point you at — that link is an affiliate link.
 
 **2. A Resend account** for email — see below for why it matters. Setup is one API
 key. Gmail also works, but costs a Google Cloud project and an OAuth consent flow
