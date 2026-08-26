@@ -1,0 +1,41 @@
+name: Feature request
+description: Suggest something Job Auto-Poster should do
+title: "[Feature] "
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This tracker is public — keep business details, domains, and customer
+        information out of your description.
+
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: Describe the situation, not the solution. What does the job look like, and what happens today?
+    validations:
+      required: true
+
+  - type: textarea
+    id: idea
+    attributes:
+      label: What would help
+      description: Your idea, if you have one. Leave blank if you would rather just describe the problem.
+
+  - type: dropdown
+    id: area
+    attributes:
+      label: Which part?
+      options:
+        - Uploading from the phone
+        - Photo analysis and scoring
+        - Copy drafting and voice
+        - The review and approval flow
+        - Facebook
+        - Google Business Profile
+        - Website publishing
+        - A platform that is not supported yet
+        - Something else
+    validations:
+      required: true

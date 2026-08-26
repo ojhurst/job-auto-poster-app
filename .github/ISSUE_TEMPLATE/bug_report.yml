@@ -1,0 +1,74 @@
+name: Bug report
+description: Something in Job Auto-Poster does not work
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thanks for filing. **Scrub before you post** — logs and config carry
+        domain names, page IDs, file paths, email addresses, and the names of
+        credential locations. Replace them with placeholders. This tracker is
+        public.
+
+        Never paste an access token, an approval link, or the contents of your
+        config file.
+
+  - type: input
+    id: build
+    attributes:
+      label: Build number
+      description: The number in build.txt, or reported at startup.
+      placeholder: "1"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: stage
+    attributes:
+      label: Where did it go wrong?
+      options:
+        - Upload from the phone
+        - Photo analysis
+        - Copy drafting / placement
+        - Review email
+        - Publishing to Facebook
+        - Publishing to Google Business Profile
+        - Publishing to the website
+        - Somewhere else / not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: What you did, what you expected, and what you got instead.
+    validations:
+      required: true
+
+  - type: textarea
+    id: logs
+    attributes:
+      label: Log excerpt
+      description: Scrubbed. This is usually the fastest path to a fix.
+      render: text
+    validations:
+      required: true
+
+  - type: textarea
+    id: config
+    attributes:
+      label: Relevant config (optional)
+      description: The offending section only — scrubbed of domains, IDs, paths, and credential locations.
+      render: json
+
+  - type: checkboxes
+    id: scrubbed
+    attributes:
+      label: Confirmation
+      options:
+        - label: I removed domains, IDs, file paths, email addresses, and credential locations from everything above.
+          required: true
+        - label: I have not pasted any token, approval link, or config file contents.
+          required: true

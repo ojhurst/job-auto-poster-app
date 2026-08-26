@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Setup and operating notes
+    url: https://github.com/ojhurst/job-auto-poster-app/blob/main/AGENTS.md
+    about: Configuration, running the pipeline, and the common failures. Check here before filing.
+  - name: Get Job Auto-Poster
+    url: https://learn.themarketingshow.com/
+    about: Buy it, or sign in to download your copy.
