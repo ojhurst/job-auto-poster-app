@@ -57,16 +57,68 @@ publishes until you click. Each approval link works once.
 
 ---
 
-## Install
+## What you need
 
-*Coming soon.*
+Three things. Your AI assistant handles the wiring.
+
+**1. A small server.** Job Auto-Poster runs on an always-on Linux box — not a
+laptop, and not a serverless function. It accepts uploads from a phone at any
+hour, holds the photos while a job is processed, and serves those images to
+Facebook and Google at the moment a post publishes. A $5–$10/month VPS is
+comfortably enough.
+
+<!-- TODO(James): hosting affiliate link goes here. The reference install runs on
+     Hostinger, but there is no Hostinger entry in affiliates.ts yet. -->
+
+**2. A Resend account** for email — see below for why it matters. Setup is one API
+key. Gmail also works, but costs a Google Cloud project and an OAuth consent flow
+before a single message sends.
+
+**3. Your website's repository**, if you want jobs published to your own site.
+Facebook and Google work without it.
+
+---
+
+## How the email works
+
+Worth understanding, because **the email is the control surface**, not a
+notification.
+
+```
+job processed
+     │
+     ▼
+REVIEW EMAIL ──►  a preview of every drafted post,
+                  one approve button per platform
+     │
+ you click one
+     │
+     ▼
+  publishes  ──►  CONFIRMATION EMAIL, linking to
+                  the post that just went live
+```
+
+**Nothing publishes until you click.** The review email shows each post rendered
+the way its destination will render it — the Facebook post as a Facebook post, the
+Google post with its button, and exactly which page on your site changes and how.
+You approve the real artifact, not a description of it.
+
+Each approval link works once, so a forwarded email cannot republish anything.
+
+Afterwards a second email links straight to the live post, so you can look at the
+real thing rather than trust that it worked.
+
+Because approval happens *inside* the email, deliverability matters more here than
+in most software. If the review email does not arrive, the pipeline has silently
+stopped — and that looks identical to having no jobs waiting. Setup verifies email
+before connecting any platform for exactly that reason.
 
 ---
 
 ## Setup
 
-*Coming soon.* This will cover connecting a Facebook Page, a Google Business
-Profile, and your website.
+*Coming soon.* Connecting a Facebook Page, a Google Business Profile, and your
+website.
 
 ---
 

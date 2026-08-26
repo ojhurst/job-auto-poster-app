@@ -64,9 +64,45 @@ or `theme.extend.colors` in a Tailwind config. If either is missing, say so
 plainly. A page that guesses at someone's brand is worse than one that is
 obviously unstyled.
 
-**Step 2 — Stand up the receiver.** *Coming soon.*
+**Step 2 — Stand up the receiver.** It needs a small always-on Linux box with a
+public hostname and TLS. Not a laptop, and not a serverless function: the receiver
+accepts phone uploads at any hour, holds files on disk while a job is processed,
+and serves those images to Facebook and Google when a post is published. A
+$5–$10/month VPS is comfortably enough.
 
-**Step 3 — Connect the platforms.** *Coming soon.* Facebook Page, Google Business
+Anything with a public IP works. See the README for a recommended host.
+
+What the box needs: Python 3, `ffmpeg` for pulling frames out of uploaded video,
+a reverse proxy terminating TLS, and a DNS record pointing at it. The upload
+endpoint must be HTTPS — phones will not reliably post to plain HTTP, and the
+files are photos of a customer's home.
+
+**Step 3 — Email.** Two messages go out, and both are operational rather than
+marketing. Get this working before connecting any platform, because the second
+message *is* the approval mechanism.
+
+*The review email* arrives after a job is processed. It carries a preview of every
+drafted post and an approve button per platform. **Nothing publishes until someone
+clicks one.** If this mail does not arrive, the pipeline has silently stopped, and
+it looks exactly like having no work waiting.
+
+*The confirmation email* arrives after a platform publishes, linking to the post
+that just went live so the owner can look at the real thing.
+
+Use **Resend**. Set `email.provider` to `resend`, put the API key in the secret
+store, and name its path in `email.resend_api_key_param`. Gmail is supported but
+costs a Google Cloud project, an OAuth client, and a consent flow before a single
+message sends.
+
+Two things to get right, because they fail in ways that look like something else:
+
+- **Verify the sending domain in Resend** before testing. An unverified domain and
+  a bad key both return an opaque 4xx and need entirely different fixes. The
+  pipeline unpacks the error body so you can tell them apart — read it.
+- **Send a test message before wiring platforms.** An approval flow whose mail
+  does not land is worse than no approval flow, because the failure is invisible.
+
+**Step 4 — Connect the platforms.** *Coming soon.* Facebook Page, Google Business
 Profile, and the website publishing target.
 
 ## Configuration

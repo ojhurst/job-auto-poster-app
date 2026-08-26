@@ -2,6 +2,16 @@
 
 Build numbers are a single incrementing integer, reported at startup.
 
+## Build 3
+
+- Documented what a customer actually needs: a small always-on server, a Resend
+  account, and optionally their website's repository.
+- Documented the email architecture, because the email *is* the control surface.
+  The review email carries the approve buttons and nothing publishes without one;
+  a confirmation email follows with a link to the live post. Setup now verifies
+  email before connecting any platform -- an approval flow whose mail does not
+  land is worse than none, because the failure is invisible.
+
 ## Build 2
 
 - This URL is now the install entry point. Hand it to your AI assistant and say
