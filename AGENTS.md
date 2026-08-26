@@ -36,9 +36,38 @@ build with different configs.
 
 ---
 
-## Install
+## Start here — you were probably handed this URL
 
-*Coming soon.*
+If someone gave you a link to this repository and said "set this up," this
+section is the onboarding. Work through it in order and tell them what you find
+at each step rather than pressing on.
+
+**Step 1 — Add the upload page to their website.** This is the only part that
+touches their existing site, and it is self-contained enough to do first. It
+gives them something visible early.
+
+The page is an Astro page that lives in *their* repository, wrapped in *their*
+layout, painted from *their* theme tokens. It is not styled by this product. Done
+properly it looks like it was always part of the site, and it stays correct when
+they redesign.
+
+Ask them for the upload page template and its install prompt — they come with the
+licensed download. The install prompt is written for you, not for them, and it
+covers reading the site's theme, mapping the token names, and verifying the
+result. Its central rule: **never write a hex colour into the page.** If you find
+yourself typing `bg-[#1a2b3c]`, the page has stopped following their brand and
+started carrying a copy of it.
+
+Two preconditions worth checking before you promise anything. The site needs a
+layout component, and it needs theme tokens — a `@theme` block for Tailwind v4,
+or `theme.extend.colors` in a Tailwind config. If either is missing, say so
+plainly. A page that guesses at someone's brand is worse than one that is
+obviously unstyled.
+
+**Step 2 — Stand up the receiver.** *Coming soon.*
+
+**Step 3 — Connect the platforms.** *Coming soon.* Facebook Page, Google Business
+Profile, and the website publishing target.
 
 ## Configuration
 

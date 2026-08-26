@@ -70,11 +70,22 @@ Profile, and your website.
 
 ---
 
-## For AI agents
+## Setting it up? Hand this URL to your AI
 
-If you are an AI assistant operating Job Auto-Poster on someone's behalf, read
-[AGENTS.md](AGENTS.md). It is written for you rather than for a human, and it is
-everything needed to drive the tool without access to the source.
+The intended way to install Job Auto-Poster is to give this repository's URL to
+whatever AI assistant you already work with, and say "set this up."
+
+[AGENTS.md](AGENTS.md) is written for that assistant rather than for you. It opens
+with an onboarding sequence, so pointing an agent at it starts the install rather
+than dropping it into reference material.
+
+The first step is adding the upload page to your website. It becomes an ordinary
+page in your own repository, wrapped in your own layout, and painted from your own
+theme colors — so it looks like part of the site rather than something bolted on,
+and it still looks right after you redesign.
+
+Your agent is told to stop and tell you if something is missing, rather than
+inventing a look that approximates your brand.
 
 ---
 
